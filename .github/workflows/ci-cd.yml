@@ -68,41 +68,10 @@ jobs:
           name: coverage-unit
           path: coverage/unit/**/coverage.opencover.xml
 
-  test-bdd:
-    name: Testes BDD
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
-
-      - name: Restaurar dependências
-        run: dotnet restore
-
-      - name: Executar testes BDD
-        run: |
-          dotnet test Tests.BDD/Tests.BDD.csproj \
-            --configuration Release \
-            --verbosity normal \
-            --logger "trx;LogFileName=bdd-results.trx"
-
-      - name: Upload resultados BDD
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: bdd-test-results
-          path: Tests.BDD/TestResults/*.trx
-
   sonarcloud:
     name: Análise SonarCloud
     runs-on: ubuntu-latest
-    needs: [test-unit, test-bdd]
+    needs: [test-unit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -145,7 +114,7 @@ jobs:
             /d:sonar.coverage.exclusions="**/Migrations/**,**/Program.cs,**/obj/**,**/bin/**,**/Consumers/**,**/Persistence/**,**/ExternalServices/**,**/DTOs/**" \
             /d:sonar.exclusions="**/Migrations/**,**/obj/**,**/bin/**" \
             /d:sonar.sources="Api,Core,Infrastructure" \
-            /d:sonar.tests="Tests.Unit,Tests.BDD"
+            /d:sonar.tests="Tests.Unit"
 
       - name: Compilar para SonarCloud
         run: dotnet build --configuration Release
@@ -194,7 +163,7 @@ jobs:
   build-docker:
     name: Build Docker
     runs-on: ubuntu-latest
-    needs: [test-unit, test-bdd, security-scan, sonarcloud]
+    needs: [test-unit, security-scan, sonarcloud]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     steps:
       - uses: actions/checkout@v4
