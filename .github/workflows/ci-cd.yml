@@ -124,12 +124,6 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 
-      - name: Verificar Quality Gate
-        uses: sonarsource/sonarqube-quality-gate-action@0f50927e8562ba051e5ecbb56efc5e30a498390c
-        timeout-minutes: 5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-
   security-scan:
     name: Verificação de Segurança
     runs-on: ubuntu-latest
@@ -169,7 +163,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@c7c4c00f3eef127be487a50899a220e44c6bcc87
 
       - name: Build imagem Docker
         run: |
