@@ -1,5 +1,7 @@
 namespace PedidoService.Infrastructure.Persistence;
+using System.Diagnostics.CodeAnalysis;
 
+[ExcludeFromCodeCoverage]
 public class MongoDbSettings
 {
     public string ConnectionString { get; set; } = "mongodb://localhost:27017";
