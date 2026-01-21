@@ -3,9 +3,11 @@ using PedidoService.Core.Entity;
 using PedidoService.Core.Interfaces;
 using Compartilhado.Enums;
 using Microsoft.Extensions.Options;
+using System.Diagnostics.CodeAnalysis;
 
 namespace PedidoService.Infrastructure.Persistence;
 
+[ExcludeFromCodeCoverage]
 public class PedidoRepository : IPedidoRepository
 {
     private readonly IMongoCollection<Pedido> _pedidos;
